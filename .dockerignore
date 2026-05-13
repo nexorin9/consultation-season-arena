@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Temporary files
+*.log
+*.tmp
+*.temp
+.tmp/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Data (use volume mount instead)
+data/*.json
+data/*.csv
+data/*.db
+
+# Logs
+logs/
+
+# Test coverage
+coverage/
+
+# Git
+.git/
+.gitignore
+
+# Documentation (generated)
+README.md
+USAGE.md

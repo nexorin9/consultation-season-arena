@@ -1,0 +1,75 @@
+{
+  "id": "season-2026-Q1",
+  "name": "2026年第一季度会诊效率赛季",
+  "startDate": "2026-01-01T00:00:00.000Z",
+  "endDate": "2026-03-31T23:59:59.999Z",
+  "status": "completed",
+  "description": "2026年第一季度科室会诊效率排行，用于医务科对比各科室会诊响应速度",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-03-31T23:59:59.999Z",
+  "standings": [
+    {
+      "id": "standing-1",
+      "seasonId": "season-2026-Q1",
+      "deptId": "dept-1",
+      "wins": 12,
+      "draws": 2,
+      "losses": 1,
+      "goalsFor": 45,
+      "goalsAgainst": 12,
+      "goalDiff": 33,
+      "points": 38,
+      "rank": 1,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-03-31T23:59:59.999Z"
+    },
+    {
+      "id": "standing-2",
+      "seasonId": "season-2026-Q1",
+      "deptId": "dept-2",
+      "wins": 8,
+      "draws": 4,
+      "losses": 3,
+      "goalsFor": 38,
+      "goalsAgainst": 20,
+      "goalDiff": 18,
+      "points": 28,
+      "rank": 2,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-03-31T23:59:59.999Z"
+    },
+    {
+      "id": "standing-3",
+      "seasonId": "season-2026-Q1",
+      "deptId": "dept-3",
+      "wins": 5,
+      "draws": 3,
+      "losses": 7,
+      "goalsFor": 25,
+      "goalsAgainst": 35,
+      "goalDiff": -10,
+      "points": 18,
+      "rank": 3,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-03-31T23:59:59.999Z"
+    }
+  ],
+  "stats": {
+    "totalDepartments": 3,
+    "totalRequests": 58,
+    "completedRequests": 52,
+    "avgWaitingTime": 28.5,
+    "avgResponseTime": 42.3,
+    "timeoutRate": 0.1,
+    "topPerformer": {
+      "id": "dept-1",
+      "name": "心内科",
+      "code": "D001",
+      "responseSpeed": 1.5,
+      "timeoutThreshold": 45,
+      "strategyType": "aggressive",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    }
+  }
+}

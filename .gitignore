@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+coverage/
+
+# Runtime data
+logs/
+tmp/
+temp/
+*.log
+*.tmp
+*.temp
+
+# Caches
+.cache/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.npm/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+data/*.db
+data/*.sqlite
+*.sqlite
+
+# score.json is round metadata, not project file
+score.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

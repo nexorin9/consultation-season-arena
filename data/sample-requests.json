@@ -1,0 +1,122 @@
+[
+  {
+    "id": "req-1",
+    "patientId": "patient-1001",
+    "requestingDeptId": "dept-1",
+    "targetDeptId": "dept-2",
+    "urgency": "normal",
+    "estimatedDuration": 30,
+    "requestTime": "2026-05-10T09:00:00.000Z",
+    "status": "completed",
+    "createdAt": "2026-05-10T09:00:00.000Z",
+    "updatedAt": "2026-05-10T10:30:00.000Z"
+  },
+  {
+    "id": "req-2",
+    "patientId": "patient-1002",
+    "requestingDeptId": "dept-2",
+    "targetDeptId": "dept-1",
+    "urgency": "urgent",
+    "estimatedDuration": 45,
+    "requestTime": "2026-05-10T10:15:00.000Z",
+    "status": "completed",
+    "createdAt": "2026-05-10T10:15:00.000Z",
+    "updatedAt": "2026-05-10T11:45:00.000Z"
+  },
+  {
+    "id": "req-3",
+    "patientId": "patient-1003",
+    "requestingDeptId": "dept-3",
+    "targetDeptId": "dept-1",
+    "urgency": "normal",
+    "estimatedDuration": 30,
+    "requestTime": "2026-05-10T11:30:00.000Z",
+    "status": "completed",
+    "createdAt": "2026-05-10T11:30:00.000Z",
+    "updatedAt": "2026-05-10T13:00:00.000Z"
+  },
+  {
+    "id": "req-4",
+    "patientId": "patient-1004",
+    "requestingDeptId": "dept-1",
+    "targetDeptId": "dept-3",
+    "urgency": "emergent",
+    "estimatedDuration": 60,
+    "requestTime": "2026-05-10T14:00:00.000Z",
+    "status": "completed",
+    "createdAt": "2026-05-10T14:00:00.000Z",
+    "updatedAt": "2026-05-10T15:30:00.000Z"
+  },
+  {
+    "id": "req-5",
+    "patientId": "patient-1005",
+    "requestingDeptId": "dept-2",
+    "targetDeptId": "dept-3",
+    "urgency": "normal",
+    "estimatedDuration": 45,
+    "requestTime": "2026-05-11T09:30:00.000Z",
+    "status": "completed",
+    "createdAt": "2026-05-11T09:30:00.000Z",
+    "updatedAt": "2026-05-11T11:00:00.000Z"
+  },
+  {
+    "id": "req-6",
+    "patientId": "patient-1006",
+    "requestingDeptId": "dept-3",
+    "targetDeptId": "dept-2",
+    "urgency": "urgent",
+    "estimatedDuration": 30,
+    "requestTime": "2026-05-11T10:00:00.000Z",
+    "status": "pending",
+    "createdAt": "2026-05-11T10:00:00.000Z",
+    "updatedAt": "2026-05-11T10:00:00.000Z"
+  },
+  {
+    "id": "req-7",
+    "patientId": "patient-1007",
+    "requestingDeptId": "dept-1",
+    "targetDeptId": "dept-2",
+    "urgency": "normal",
+    "estimatedDuration": 45,
+    "requestTime": "2026-05-11T11:15:00.000Z",
+    "status": "pending",
+    "createdAt": "2026-05-11T11:15:00.000Z",
+    "updatedAt": "2026-05-11T11:15:00.000Z"
+  },
+  {
+    "id": "req-8",
+    "patientId": "patient-1008",
+    "requestingDeptId": "dept-2",
+    "targetDeptId": "dept-1",
+    "urgency": "urgent",
+    "estimatedDuration": 30,
+    "requestTime": "2026-05-11T13:45:00.000Z",
+    "status": "completed",
+    "createdAt": "2026-05-11T13:45:00.000Z",
+    "updatedAt": "2026-05-11T15:15:00.000Z"
+  },
+  {
+    "id": "req-9",
+    "patientId": "patient-1009",
+    "requestingDeptId": "dept-3",
+    "targetDeptId": "dept-1",
+    "urgency": "normal",
+    "estimatedDuration": 60,
+    "requestTime": "2026-05-12T09:00:00.000Z",
+    "status": "timeout",
+    "createdAt": "2026-05-12T09:00:00.000Z",
+    "updatedAt": "2026-05-12T11:00:00.000Z"
+  },
+  {
+    "id": "req-10",
+    "patientId": "patient-1010",
+    "requestingDeptId": "dept-1",
+    "targetDeptId": "dept-3",
+    "urgency": "emergent",
+    "estimatedDuration": 30,
+    "requestTime": "2026-05-12T10:30:00.000Z",
+    "status": "completed",
+    "createdAt": "2026-05-12T10:30:00.000Z",
+    "updatedAt": "2026-05-12T12:00:00.000Z"
+  }
+]

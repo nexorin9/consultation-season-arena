@@ -1,0 +1,12 @@
+services:
+  consultation-season-arena:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: consultation-season-arena:latest
+    container_name: consultation-season-arena
+    # Run with default command (--help)
+    # To run simulation: docker run --rm consultation-season-arena simulate
+    # To run with data volume: docker run --rm -v $(pwd)/data:/app/data consultation-season-arena load --path /app/data
+    stdin_open: true
+    tty: true

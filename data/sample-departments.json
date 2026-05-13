@@ -1,0 +1,32 @@
+[
+  {
+    "id": "dept-1",
+    "name": "心内科",
+    "code": "D001",
+    "responseSpeed": 1.5,
+    "timeoutThreshold": 45,
+    "strategyType": "aggressive",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "dept-2",
+    "name": "呼吸内科",
+    "code": "D002",
+    "responseSpeed": 1.2,
+    "timeoutThreshold": 60,
+    "strategyType": "balanced",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "dept-3",
+    "name": "消化内科",
+    "code": "D003",
+    "responseSpeed": 0.8,
+    "timeoutThreshold": 90,
+    "strategyType": "conservative",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  }
+]

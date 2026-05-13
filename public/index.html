@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>会诊等待博弈推演赛季台</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Microsoft YaHei', Arial, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #e4e4e4;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #e94560;
+      text-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #888;
+      font-size: 0.95rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #aaa;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, #e94560, #c73e54);
+      color: white;
+      border-color: #e94560;
+      box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+    }
+
+    .panel {
+      display: none;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 25px;
+      backdrop-filter: blur(10px);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .panel-title {
+      font-size: 1.3rem;
+      color: #e94560;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, rgba(233, 69, 96, 0.15), rgba(233, 69, 96, 0.05));
+      border: 1px solid rgba(233, 69, 96, 0.3);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #e94560;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: #888;
+      margin-top: 5px;
+    }
+
+    /* Standings Table */
+    .standings-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    .standings-table th {
+      background: rgba(233, 69, 96, 0.2);
+      padding: 12px 8px;
+      text-align: center;
+      font-weight: 600;
+      color: #e94560;
+      border-bottom: 2px solid rgba(233, 69, 96, 0.4);
+    }
+
+    .standings-table td {
+      padding: 12px 8px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .standings-table tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .rank-top {
+      color: #27ae60;
+      font-weight: bold;
+    }
+
+    .rank-mid {
+      color: #f39c12;
+    }
+
+    .rank-bottom {
+      color: #e74c3c;
+    }
+
+    .points-high {
+      color: #27ae60;
+      font-weight: bold;
+    }
+
+    .points-low {
+      color: #e74c3c;
+    }
+
+    .form-w { color: #27ae60; }
+    .form-d { color: #f39c12; }
+    .form-l { color: #e74c3c; }
+
+    /* Gantt Chart */
+    .gantt-container {
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    .gantt-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+      min-height: 30px;
+    }
+
+    .gantt-label {
+      width: 120px;
+      font-size: 0.85rem;
+      color: #aaa;
+      flex-shrink: 0;
+    }
+
+    .gantt-bar-container {
+      flex: 1;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gantt-bar {
+      position: absolute;
+      height: 100%;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: white;
+      transition: width 0.5s ease;
+    }
+
+    .gantt-bar.normal { background: linear-gradient(90deg, #3498db, #2980b9); }
+    .gantt-bar.urgent { background: linear-gradient(90deg, #f39c12, #e67e22); }
+    .gantt-bar.emergent { background: linear-gradient(90deg, #e74c3c, #c0392b); }
+    .gantt-bar.timeout { background: #666; }
+
+    /* Heatmap */
+    .heatmap-container {
+      overflow-x: auto;
+    }
+
+    .heatmap-grid {
+      display: grid;
+      gap: 3px;
+      min-width: 500px;
+    }
+
+    .heatmap-cell {
+      aspect-ratio: 1;
+      min-width: 50px;
+      min-height: 50px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: white;
+      transition: transform 0.2s ease;
+    }
+
+    .heatmap-cell:hover {
+      transform: scale(1.1);
+      z-index: 10;
+    }
+
+    .heatmap-legend {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .heatmap-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    .heatmap-legend-color {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 0.9rem;
+      color: #888;
+    }
+
+    select, input {
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      color: #e4e4e4;
+      font-size: 0.9rem;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: #e94560;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #e94560, #c73e54);
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Loading */
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #888;
+    }
+
+    .loading-spinner {
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-top-color: #e94560;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #666;
+    }
+
+    .empty-state-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 { font-size: 1.6rem; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .standings-table { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚔️ 会诊等待博弈推演赛季台</h1>
+      <p class="subtitle">多科室会诊效率排行 · 离散事件仿真引擎</p>
+    </header>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-panel="standings">积分榜</button>
+      <button class="nav-tab" data-panel="gantt">甘特图</button>
+      <button class="nav-tab" data-panel="heatmap">热力图</button>
+      <button class="nav-tab" data-panel="simulate">仿真运行</button>
+    </nav>
+
+    <!-- Standings Panel -->
+    <div id="panel-standings" class="panel active">
+      <div class="panel-header">
+        <h2 class="panel-title">📊 赛季积分榜</h2>
+        <select id="season-select">
+          <option value="">加载中...</option>
+        </select>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value" id="total-depts">-</div>
+          <div class="stat-label">参赛科室</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="total-matches">-</div>
+          <div class="stat-label">总场次</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="avg-waiting">-</div>
+          <div class="stat-label">平均等待(分钟)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="timeout-rate">-</div>
+          <div class="stat-label">超时率</div>
+        </div>
+      </div>
+
+      <div id="standings-content">
+        <div class="loading">
+          <div class="loading-spinner"></div>
+          <p>加载积分榜数据...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gantt Panel -->
+    <div id="panel-gantt" class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">📅 会诊甘特图</h2>
+        <div class="controls">
+          <div class="control-group">
+            <span class="control-label">赛季:</span>
+            <select id="gantt-season-select">
+              <option value="">请选择赛季</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="gantt-content">
+        <div class="empty-state">
+          <div class="empty-state-icon">📅</div>
+          <p>请选择赛季查看甘特图</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Heatmap Panel -->
+    <div id="panel-heatmap" class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">🔥 科室会诊效率热力图</h2>
+      </div>
+      <div id="heatmap-content">
+        <div class="loading">
+          <div class="loading-spinner"></div>
+          <p>加载热力图数据...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Simulate Panel -->
+    <div id="panel-simulate" class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">🎮 运行仿真</h2>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <span class="control-label">仿真场次:</span>
+          <input type="number" id="sim-rounds" value="50" min="10" max="500">
+        </div>
+        <div class="control-group">
+          <span class="control-label">请求数:</span>
+          <input type="number" id="sim-requests" value="100" min="10" max="1000">
+        </div>
+      </div>
+
+      <div id="sim-result" style="margin-top: 20px;">
+        <div class="empty-state">
+          <div class="empty-state-icon">🎮</div>
+          <p>配置参数后点击"运行仿真"开始模拟</p>
+        </div>
+      </div>
+
+      <button id="run-sim-btn" style="margin-top: 20px;">▶ 运行仿真</button>
+    </div>
+  </div>
+
+  <script type="module">
+    // API Base URL
+    const API_BASE = '/api';
+
+    // Tab Navigation
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(`panel-${tab.dataset.panel}`).classList.add('active');
+      });
+    });
+
+    // Load Seasons
+    async function loadSeasons() {
+      try {
+        const response = await fetch(`${API_BASE}/seasons`);
+        const data = await response.json();
+        const seasons = data.data || [];
+
+        const selects = [
+          document.getElementById('season-select'),
+          document.getElementById('gantt-season-select')
+        ];
+
+        selects.forEach(select => {
+          if (!select) return;
+          select.innerHTML = '<option value="">选择赛季</option>';
+          seasons.forEach(season => {
+            select.innerHTML += `<option value="${season.id}">${season.name}</option>`;
+          });
+        });
+
+        if (seasons.length > 0) {
+          document.getElementById('season-select').value = seasons[0].id;
+          loadStandings(seasons[0].id);
+        }
+      } catch (error) {
+        console.error('Failed to load seasons:', error);
+      }
+    }
+
+    // Load Standings
+    async function loadStandings(seasonId) {
+      const content = document.getElementById('standings-content');
+      content.innerHTML = '<div class="loading"><div class="loading-spinner"></div><p>加载中...</p></div>';
+
+      try {
+        const response = await fetch(`${API_BASE}/standings/${seasonId}`);
+        const data = await response.json();
+
+        if (!data.success || !data.data) {
+          content.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div><p>暂无数据</p></div>';
+          return;
+        }
+
+        const { standings, stats } = data.data;
+
+        // Update stats
+        document.getElementById('total-depts').textContent = stats?.totalDepartments || 0;
+        document.getElementById('total-matches').textContent = stats?.totalRequests || 0;
+        document.getElementById('avg-waiting').textContent = (stats?.avgWaitingTime || 0).toFixed(1);
+        document.getElementById('timeout-rate').textContent = ((stats?.timeoutRate || 0) * 100).toFixed(1) + '%';
+
+        // Render table
+        if (standings.length === 0) {
+          content.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div><p>暂无积分榜数据</p></div>';
+          return;
+        }
+
+        let html = `
+          <table class="standings-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>科室</th>
+                <th>赛</th>
+                <th>胜</th>
+                <th>平</th>
+                <th>负</th>
+                <th>净</th>
+                <th>分</th>
+                <th>近期</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+
+        standings.forEach((entry, idx) => {
+          const rankClass = idx < 3 ? 'rank-top' : (idx >= standings.length - 3 ? 'rank-bottom' : 'rank-mid');
+          const pointsClass = entry.points >= 15 ? 'points-high' : (entry.points <= 3 ? 'points-low' : '');
+          const recentForm = (entry.recentForm || []).slice(-5).map(f =>
+            `<span class="form-${f.toLowerCase()}">${f}</span>`
+          ).join(' ');
+
+          html += `
+            <tr>
+              <td class="${rankClass}">${entry.rank}</td>
+              <td style="text-align: left; padding-left: 20px;">${entry.deptName}</td>
+              <td>${entry.wins + entry.draws + entry.losses}</td>
+              <td>${entry.wins}</td>
+              <td>${entry.draws}</td>
+              <td>${entry.losses}</td>
+              <td>${entry.goalDiff >= 0 ? '+' : ''}${entry.goalDiff}</td>
+              <td class="${pointsClass}">${entry.points}</td>
+              <td>${recentForm}</td>
+            </tr>
+          `;
+        });
+
+        html += '</tbody></table>';
+        content.innerHTML = html;
+
+      } catch (error) {
+        console.error('Failed to load standings:', error);
+        content.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div><p>加载失败: ' + error.message + '</p></div>';
+      }
+    }
+
+    // Load Gantt
+    async function loadGantt(seasonId) {
+      const content = document.getElementById('gantt-content');
+      content.innerHTML = '<div class="loading"><div class="loading-spinner"></div><p>加载甘特图...</p></div>';
+
+      try {
+        const response = await fetch(`${API_BASE}/gantt/${seasonId}`);
+        const data = await response.json();
+
+        if (!data.success || !data.data) {
+          content.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📅</div><p>暂无甘特图数据</p></div>';
+          return;
+        }
+
+        const ganttData = data.data;
+        if (ganttData.length === 0) {
+          content.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📅</div><p>暂无会诊记录</p></div>';
+          return;
+        }
+
+        let html = '<div class="gantt-container">';
+        html += '<div class="gantt-row"><div class="gantt-label"><strong>科室</strong></div><div class="gantt-bar-container" style="background:transparent;"><small style="color:#666;">时间轴(0-120分钟)</small></div></div>';
+
+        ganttData.slice(0, 20).forEach(item => {
+          const left = (item.startTime / 120) * 100;
+          const width = (item.duration / 120) * 100;
+          const urgencyClass = item.urgency || 'normal';
+
+          html += `
+            <div class="gantt-row">
+              <div class="gantt-label" title="${item.deptName}">${item.deptName.substring(0, 8)}</div>
+              <div class="gantt-bar-container">
+                <div class="gantt-bar ${urgencyClass}" style="left: ${left}%; width: ${width}%;" title="${item.requestId}">
+                  ${item.duration}m
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        html += '</div>';
+        content.innerHTML = html;
+
+      } catch (error) {
+        console.error('Failed to load gantt:', error);
+        content.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div><p>加载失败</p></div>';
+      }
+    }
+
+    // Load Heatmap
+    async function loadHeatmap() {
+      const content = document.getElementById('heatmap-content');
+      content.innerHTML = '<div class="loading"><div class="loading-spinner"></div><p>加载热力图...</p></div>';
+
+      try {
+        // Load from standings data first
+        const seasonSelect = document.getElementById('season-select');
+        let seasonId = seasonSelect?.value;
+
+        if (!seasonId) {
+          const response = await fetch(`${API_BASE}/seasons`);
+          const data = await response.json();
+          const seasons = data.data || [];
+          if (seasons.length > 0) seasonId = seasons[0].id;
+        }
+
+        if (!seasonId) {
+          content.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🔥</div><p>暂无数据</p></div>';
+          return;
+        }
+
+        const response = await fetch(`${API_BASE}/standings/${seasonId}`);
+        const data = await response.json();
+
+        if (!data.success || !data.data) {
+          content.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🔥</div><p>暂无热力图数据</p></div>';
+          return;
+        }
+
+        const { standings } = data.data;
+
+        // Create a simplified heatmap based on standings data
+        // Use completion rate as the value
+        const heatmapData = standings.map((entry, idx) => ({
+          x: entry.deptName,
+          y: '效率',
+          value: 100 - (entry.losses / Math.max(entry.wins + entry.draws + entry.losses, 1) * 100),
+          count: entry.wins + entry.draws + entry.losses
+        }));
+
+        const maxVal = Math.max(...heatmapData.map(d => d.value));
+        const minVal = Math.min(...heatmapData.map(d => d.value));
+
+        const getColor = (value) => {
+          const ratio = maxVal > minVal ? (value - minVal) / (maxVal - minVal) : 0.5;
+          if (ratio > 0.7) return '#27ae60';
+          if (ratio > 0.4) return '#f39c12';
+          return '#e74c3c';
+        };
+
+        let html = '<div class="heatmap-container"><div class="heatmap-grid" style="grid-template-columns: repeat(' + Math.min(heatmapData.length, 6) + ', 1fr);">';
+
+        heatmapData.forEach(item => {
+          const color = getColor(item.value);
+          html += `<div class="heatmap-cell" style="background: ${color};" title="${item.x}: ${item.value.toFixed(1)}%">
+            ${item.value.toFixed(0)}
+          </div>`;
+        });
+
+        html += '</div>';
+        html += `
+          <div class="heatmap-legend">
+            <div class="heatmap-legend-item">
+              <div class="heatmap-legend-color" style="background: #e74c3c;"></div>
+              <span>低效率</span>
+            </div>
+            <div class="heatmap-legend-item">
+              <div class="heatmap-legend-color" style="background: #f39c12;"></div>
+              <span>中等</span>
+            </div>
+            <div class="heatmap-legend-item">
+              <div class="heatmap-legend-color" style="background: #27ae60;"></div>
+              <span>高效率</span>
+            </div>
+          </div>
+        `;
+        html += '</div>';
+
+        content.innerHTML = html;
+
+      } catch (error) {
+        console.error('Failed to load heatmap:', error);
+        content.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div><p>加载失败</p></div>';
+      }
+    }
+
+    // Run Simulation
+    async function runSimulation() {
+      const btn = document.getElementById('run-sim-btn');
+      const resultDiv = document.getElementById('sim-result');
+
+      btn.disabled = true;
+      resultDiv.innerHTML = '<div class="loading"><div class="loading-spinner"></div><p>仿真运行中...</p></div>';
+
+      try {
+        const rounds = parseInt(document.getElementById('sim-rounds').value) || 50;
+        const requests = parseInt(document.getElementById('sim-requests').value) || 100;
+
+        const response = await fetch(`${API_BASE}/simulate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ numRequests: requests, config: { maxSimulationTime: rounds * 2 } })
+        });
+
+        const data = await response.json();
+
+        if (!data.success) {
+          resultDiv.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div><p>仿真失败: ' + (data.error || '未知错误') + '</p></div>';
+          return;
+        }
+
+        const result = data.data;
+        resultDiv.innerHTML = `
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-value">${result.totalRequests}</div>
+              <div class="stat-label">总请求数</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">${result.completedRequests}</div>
+              <div class="stat-label">完成数</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">${result.avgWaitingTime?.toFixed(1) || '-'}</div>
+              <div class="stat-label">平均等待(分钟)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">${((result.timeoutRate || 0) * 100).toFixed(1)}%</div>
+              <div class="stat-label">超时率</div>
+            </div>
+          </div>
+        `;
+
+        // Refresh data
+        loadSeasons();
+
+      } catch (error) {
+        console.error('Simulation failed:', error);
+        resultDiv.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div><p>仿真失败: ' + error.message + '</p></div>';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // Event Listeners
+    document.getElementById('season-select')?.addEventListener('change', (e) => {
+      if (e.target.value) loadStandings(e.target.value);
+    });
+
+    document.getElementById('gantt-season-select')?.addEventListener('change', (e) => {
+      if (e.target.value) loadGantt(e.target.value);
+    });
+
+    document.getElementById('run-sim-btn')?.addEventListener('click', runSimulation);
+
+    // Initial load
+    loadSeasons();
+    loadHeatmap();
+  </script>
+</body>
+</html>
